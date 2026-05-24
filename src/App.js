@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const MODULES = [
   {
@@ -573,7 +573,16 @@ export default function AWSStudyApp() {
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
-  const [completedModules, setCompletedModules] = useState({});
+  const [completedModules, setCompletedModules] = useState(() => {
+      try {
+        const saved = localStorage.getItem("aws-ccp-progress");
+        return saved ? JSON.parse(saved) : {};
+      } catch { return {}; }
+    });
+    
+    useEffect(() => {
+      localStorage.setItem("aws-ccp-progress", JSON.stringify(completedModules));
+    }, [completedModules]);
   const [filterCategory, setFilterCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
 
